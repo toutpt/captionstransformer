@@ -33,9 +33,4 @@ setup(name='captionstransformer',
           'lxml',
       ],
       extras_require={'test': []},
-      entry_points="""
-      # -*- Entry points: -*-
-      [console_scripts]
-      captionstranformer = captionstransformer.script:main
-      """,
       )
