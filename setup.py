@@ -32,5 +32,5 @@ setup(name='captionstransformer',
           'beautifulsoup4==4.15.0',
           'lxml==6.1.1',
       ],
-      extras_require={'test': []},
+      extras_require={'test': ['coverage==7.13.4']},
       )

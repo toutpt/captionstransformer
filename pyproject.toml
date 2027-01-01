@@ -30,7 +30,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = []
+test = [
+    "coverage==7.13.4",
+]
 
 [project.scripts]
 captionstranformer = "captionstransformer.script:main"
@@ -40,3 +42,11 @@ packages = ["captionstransformer"]
 
 [tool.setuptools.package-data]
 captionstransformer = ["*.xml"]
+
+[tool.coverage.run]
+source = ["captionstransformer"]
+omit = ["captionstransformer/tests/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
