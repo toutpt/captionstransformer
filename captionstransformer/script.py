@@ -13,19 +13,18 @@ def read_options():
 
     options = {}
     valid = 0
-    print opts
     for option in opts:
         if option[0] == '-i':
             path = option[1]
             if not os.path.exists(path):
-                print "not an existing file: %s" % path
+                print("not an existing file: %s" % path)
                 return
             options['input'] = path
             valid += 1
         elif option[0] == '-f':
             format = option[1]
             if format not in REGISTRY:
-                print "not supported format: %s" % format
+                print("not supported format: %s" % format)
                 return
             options['input_format'] = format
             valid += 1
@@ -36,13 +35,13 @@ def read_options():
         elif option[0] == '-g':
             format = option[1]
             if format not in REGISTRY:
-                print "not supported format: %s" % format
+                print("not supported format: %s" % format)
                 return
             options['output_format'] = format
             valid += 1
 
     if len(options.keys()) != 4:
-        print "arguments are all required"
+        print("arguments are all required")
         return
 
     return options

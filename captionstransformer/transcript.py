@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 
 class Reader(core.Reader):
     def text_to_captions(self):
-        soup = BeautifulSoup(self.rawcontent)
+        soup = BeautifulSoup(self.rawcontent, 'xml')
         texts = soup.find_all('text')
         for text in texts:
             caption = core.Caption()
@@ -48,7 +48,7 @@ class Writer(core.Writer):
     def get_utime(self, dt):
         start = dt
         start_seconds = 3600 * start.hour + 60 * start.minute + start.second
-        start_milliseconds = start.microsecond / 1000
+        start_milliseconds = start.microsecond // 1000
 
         if start_milliseconds:
             ustart = u"%s.%s" % (start_seconds, start_milliseconds)

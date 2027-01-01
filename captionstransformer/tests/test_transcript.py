@@ -1,8 +1,5 @@
-try:
-    import unittest2 as unittest
-except ImportError:
-    import unittest
-from StringIO import StringIO
+import unittest
+from io import StringIO
 from captionstransformer.transcript import Reader, Writer
 from captionstransformer import core
 from datetime import datetime, timedelta
@@ -19,7 +16,7 @@ class TestTranscriptReader(unittest.TestCase):
         self.assertTrue(captions is not None)
         self.assertEqual(len(captions), 66)
         first = captions[0]
-        self.assertEqual(type(first.text), unicode)
+        self.assertEqual(type(first.text), str)
         self.assertEqual(first.text, u"Hi, I&#39;m Emily from Nomensa")
         self.assertEqual(first.start, core.get_date(second=10))
         self.assertEqual(first.end, core.get_date(second=12))
@@ -32,7 +29,7 @@ class TestTranscriptReader(unittest.TestCase):
         self.assertTrue(captions is not None)
         self.assertEqual(len(captions), 13)
         first = captions[0]
-        self.assertEqual(type(first.text), unicode)
+        self.assertEqual(type(first.text), str)
         #start="1.8"
         self.assertEqual(first.start.second, 1)
         self.assertEqual(first.start.microsecond, 800000)
