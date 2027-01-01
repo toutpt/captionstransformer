@@ -20,6 +20,8 @@ var
 *.pyc
 *.pyo
 *.tmp*
+.coverage
+htmlcov/
 src
 .project
 .pydevproject

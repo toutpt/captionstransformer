@@ -30,7 +30,6 @@ class TestTranscriptReader(unittest.TestCase):
         self.assertEqual(len(captions), 13)
         first = captions[0]
         self.assertEqual(type(first.text), str)
-        #start="1.8"
         self.assertEqual(first.start.second, 1)
         self.assertEqual(first.start.microsecond, 800000)
 
