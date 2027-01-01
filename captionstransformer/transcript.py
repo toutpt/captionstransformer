@@ -1,6 +1,7 @@
 from captionstransformer import core
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
+from xml.sax.saxutils import escape
 
 
 class Reader(core.Reader):
@@ -24,9 +25,9 @@ class Reader(core.Reader):
 
     def get_raw_time(self, utime, format="date"):
         if '.' in utime:
-            second_f = float(utime)
-            second = int(second_f)
-            millisecond = int(1000 * (second_f - second))
+            second_part, _, ms_part = utime.partition('.')
+            second = int(second_part)
+            millisecond = int((ms_part + "00")[:3])
         else:
             second = int(utime)
             millisecond = 0
@@ -51,8 +52,13 @@ class Writer(core.Writer):
         start_milliseconds = start.microsecond // 1000
 
         if start_milliseconds:
-            ustart = u"%s.%s" % (start_seconds, start_milliseconds)
+            ustart = u"%s.%03d" % (start_seconds, start_milliseconds)
         else:
             ustart = u"%s" % start_seconds
 
         return ustart
+
+    def get_template_info(self, caption):
+        info = super().get_template_info(caption)
+        info['text'] = escape(info['text'])
+        return info

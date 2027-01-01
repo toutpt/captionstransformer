@@ -34,6 +34,14 @@ class TestTranscriptReader(unittest.TestCase):
         self.assertEqual(first.start.second, 1)
         self.assertEqual(first.start.microsecond, 800000)
 
+    def test_read_milliseconds_leading_zeros(self):
+        test_content = StringIO('<?xml version="1.0" encoding="utf-8" ?><transcript><text start="3.005" dur="2.050">Hi</text></transcript>')
+        self.reader = Reader(test_content)
+        captions = self.reader.read()
+        first = captions[0]
+        self.assertEqual(first.start, core.get_date(second=3, millisecond=5))
+        self.assertEqual(first.duration, timedelta(seconds=2, milliseconds=50))
+
 
 class TestTranscriptWriter(unittest.TestCase):
     def setUp(self):
@@ -47,6 +55,29 @@ class TestTranscriptWriter(unittest.TestCase):
         time_info = self.writer.format_time(caption)
         self.assertEqual(time_info['start'], '3.490')
         self.assertEqual(time_info['end'], '7.430')
+
+    def test_format_time_milliseconds_leading_zeros(self):
+        caption = core.Caption()
+        caption.start = core.get_date(second=3, millisecond=5)
+        caption.end = core.get_date(second=7, millisecond=50)
+        time_info = self.writer.format_time(caption)
+        self.assertEqual(time_info['start'], '3.005')
+        self.assertEqual(time_info['end'], '7.050')
+
+    def test_special_characters_round_trip(self):
+        caption = core.Caption()
+        caption.start = core.get_date(second=1)
+        caption.duration = timedelta(seconds=2)
+        caption.text = u"Rock & Roll <live> \"quoted\""
+
+        self.writer.captions = [caption]
+        content = self.writer.captions_to_text()
+        self.assertTrue(u"Rock &amp; Roll &lt;live&gt;" in content)
+
+        captions = Reader(StringIO(content)).read()
+        self.assertEqual(len(captions), 1)
+        self.assertEqual(captions[0].text, caption.text)
+        self.assertEqual(captions[0].start, caption.start)
 
 
 if __name__ == '__main__':
