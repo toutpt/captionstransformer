@@ -33,8 +33,6 @@ class Writer(core.Writer):
 
     def format_time(self, caption):
         """Return start and end time for the given format"""
-        
-        # Milliseconds given because of the [:-3]
         return {'start': caption.start.strftime('%H:%M:%S.%f')[:-3],
                 'end': caption.end.strftime('%H:%M:%S.%f')[:-3]}
 

@@ -13,7 +13,6 @@ class Reader(core.Reader):
                 continue
             start, end = self.get_time(stripped_line)
             if start is not None:
-                #means it is a new caption so start by close previous one
                 if caption.text:
                     self.add_caption(caption)
 

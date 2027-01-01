@@ -28,9 +28,9 @@ setup(name='captionstransformer',
       zip_safe=False,
       python_requires='>=3.9',
       install_requires=[
-          'setuptools',
-          'beautifulsoup4',
-          'lxml',
+          'setuptools==84.2.1',
+          'beautifulsoup4==4.15.0',
+          'lxml==6.1.1',
       ],
       extras_require={'test': []},
       )
