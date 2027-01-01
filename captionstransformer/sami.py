@@ -15,7 +15,10 @@ class Reader(core.Reader):
         if soup.sami.head is not None and soup.sami.head.samiparam is not None:
             samiparam = str(soup.sami.head.samiparam)
         if 'Metrics {' in samiparam and 'duration: ' in samiparam.split('Metrics {',1)[-1]:
-            self.max_duration = int(samiparam.split('Metrics {',1)[-1].split('duration: ',1)[-1].split(';',1)[0])
+            try:
+                self.max_duration = int(samiparam.split('Metrics {',1)[-1].split('duration: ',1)[-1].split(';',1)[0])
+            except ValueError:
+                self.max_duration = 5000
         else:
             self.max_duration = 5000
         if soup.sami.body is None:
@@ -51,10 +54,9 @@ class Reader(core.Reader):
         if start is None:
             return None
         try:
-            milliseconds = float(start)
-        except ValueError:
+            return self.get_raw_time(float(start) / 1000, format="date")
+        except (ValueError, OverflowError):
             return None
-        return self.get_raw_time(milliseconds / 1000, format="date")
 
     def get_raw_time(self, utime, format="date"):
         second_f = float(utime)

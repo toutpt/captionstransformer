@@ -66,6 +66,26 @@ class TestSAMIReader(unittest.TestCase):
         self.assertEqual(len(captions), 1)
         self.assertEqual(captions[0].text, u"timed")
 
+    def test_read_with_invalid_duration(self):
+        content = u"<SAMI><Head><SAMIParam>Metrics {time:ms; duration: abc;}</SAMIParam></Head><Body><SYNC Start=1000><P>x</SYNC></Body></SAMI>"
+        captions = Reader(StringIO(content)).read()
+        self.assertEqual(len(captions), 1)
+        self.assertEqual(captions[0].end, core.get_date(second=5))
+
+    def test_read_skips_non_finite_start(self):
+        for value in ('nan', 'inf', '-inf'):
+            content = u"<SAMI><Body><SYNC Start=%s><P>x</SYNC><SYNC Start=2000><P>y</SYNC></Body></SAMI>" % value
+            captions = Reader(StringIO(content)).read()
+            self.assertEqual(len(captions), 1)
+            self.assertEqual(captions[0].text, u"y")
+
+    def test_read_skips_out_of_range_start(self):
+        for value in ('999999999999999999999', '-5000'):
+            content = u"<SAMI><Body><SYNC Start=%s><P>x</SYNC><SYNC Start=2000><P>y</SYNC></Body></SAMI>" % value
+            captions = Reader(StringIO(content)).read()
+            self.assertEqual(len(captions), 1)
+            self.assertEqual(captions[0].text, u"y")
+
     def test_read_sync_without_paragraph(self):
         content = u"<SAMI><Body><SYNC Start=1000></SYNC><SYNC Start=2000><P>timed</SYNC></Body></SAMI>"
         captions = Reader(StringIO(content)).read()
