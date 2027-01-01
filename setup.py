@@ -8,10 +8,13 @@ setup(name='captionstransformer',
       description="A set of tools (API + script) to read, write and transform captions from/to many formats",
       long_description=open("README.rst").read() + "\n" +
                        open(os.path.join("docs", "HISTORY.txt")).read(),
-      # Get more strings from
-      # http://pypi.python.org/pypi?:action=list_classifiers
       classifiers=[
-        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
         "Operating System :: OS Independent",
         "License :: OSI Approved :: GNU General Public License (GPL)",
       ],
@@ -23,12 +26,13 @@ setup(name='captionstransformer',
       packages=find_packages(exclude=['ez_setup']),
       include_package_data=True,
       zip_safe=False,
+      python_requires='>=3.9',
       install_requires=[
           'setuptools',
           'beautifulsoup4',
-          # -*- Extra requirements: -*-
+          'lxml',
       ],
-      extras_require = {'test': ['unittest2']},
+      extras_require={'test': []},
       entry_points="""
       # -*- Entry points: -*-
       [console_scripts]

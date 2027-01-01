@@ -1,8 +1,5 @@
-try:
-    import unittest2 as unittest
-except ImportError:
-    import unittest
-from StringIO import StringIO
+import unittest
+from io import StringIO
 from captionstransformer import core
 from datetime import timedelta
 

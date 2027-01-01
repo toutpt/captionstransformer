@@ -19,7 +19,7 @@ You can read the provided unittest to have complete examples::
 
     from captionstransformer.sbv import Reader
     from captionstransformer.ttml import Writer
-    from StringIO import StringIO
+    from io import StringIO
     test_content = StringIO(u"""
     0:00:03.490,0:00:07.430
     >> FISHER: All right. So, let's begin.
@@ -41,7 +41,7 @@ You can read the provided unittest to have complete examples::
     captions = reader.read()
     len(captions) == 4
     first = captions[0]
-    type(first.text) == unicode
+    type(first.text) == str
     first.text == u">> FISHER: All right. So, let's begin.\nThis session is: Going Social\n"
 
     # next get a writer
