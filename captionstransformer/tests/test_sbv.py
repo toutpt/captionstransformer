@@ -1,9 +1,6 @@
 
-try:
-    import unittest2 as unittest
-except ImportError:
-    import unittest
-from StringIO import StringIO
+import unittest
+from io import StringIO
 from captionstransformer.sbv import Reader, Writer
 from captionstransformer import core
 from datetime import timedelta
@@ -33,7 +30,7 @@ class TestSBVReader(unittest.TestCase):
         self.assertTrue(captions is not None)
         self.assertEqual(len(captions), 4)
         first = captions[0]
-        self.assertEqual(type(first.text), unicode)
+        self.assertEqual(type(first.text), str)
         self.assertEqual(first.text, u">> FISHER: All right. So, let's begin.\nThis session is: Going Social\n")
         self.assertEqual(first.start, core.get_date(second=3, millisecond=490))
         self.assertEqual(first.end, core.get_date(second=7, millisecond=430))

@@ -9,11 +9,8 @@ class Reader(object):
 
     def read(self):
         self.rawcontent = self.fileobject.read()
-        if type(self.rawcontent) == str:
-            try:
-                self.rawcontent = self.rawcontent.decode(self.encoding)
-            except AttributeError:
-                pass
+        if isinstance(self.rawcontent, bytes):
+            self.rawcontent = self.rawcontent.decode(self.encoding)
 
         self.text_to_captions()
         return self.captions
@@ -133,14 +130,10 @@ class Caption(object):
         return self._text
 
     def set_text(self, value):
-        if type(value) == str:
-            try:
-                value = str.decode(self.encoding)
-            except AttributeError:
-                pass
-
-        elif type(value) != unicode:
-            raise ValueError("text must be either encoded string or unicode")
+        if isinstance(value, bytes):
+            value = value.decode(self.encoding)
+        elif not isinstance(value, str):
+            raise ValueError("text must be either bytes or str")
         self._text = value
 
     text = property(get_text, set_text)

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "captionstransformer"
+version = "1.2.2.dev0"
+description = "A set of tools (API + script) to read, write and transform captions from/to many formats"
+readme = "README.rst"
+license = {text = "GPL"}
+authors = [
+    {name = "JeanMichel FRANCOIS aka toutpt", email = "toutpt@gmail.com"}
+]
+keywords = ["caption", "subtitle"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "License :: OSI Approved :: GNU General Public License (GPL)",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "setuptools",
+    "beautifulsoup4",
+    "lxml",
+]
+
+[project.optional-dependencies]
+test = []
+
+[project.scripts]
+captionstranformer = "captionstransformer.script:main"
+
+[tool.setuptools]
+packages = ["captionstransformer"]
+
+[tool.setuptools.package-data]
+captionstransformer = ["*.xml"]

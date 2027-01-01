@@ -1,8 +1,5 @@
-try:
-    import unittest2 as unittest
-except ImportError:
-    import unittest
-from StringIO import StringIO
+import unittest
+from io import StringIO
 from captionstransformer.ttml import Reader, Writer
 from captionstransformer import core
 from datetime import datetime, timedelta
@@ -48,7 +45,23 @@ class TestTTMLWriter(unittest.TestCase):
         content = self.writer.captions_to_text()
         self.assertTrue(content is not None)
         self.assertTrue(content.startswith(u'<tt'))
-        self.assertTrue(u"""<p begin="00:00:03" end="00:00:05">My first caption</p>""" in content)
+        self.assertTrue(u"""<p begin="00:00:03.000" end="00:00:05.000">My first caption</p>""" in content)
+
+    def test_special_characters_round_trip(self):
+        caption = core.Caption()
+        caption.start = core.get_date(second=1)
+        caption.duration = timedelta(seconds=2)
+        caption.text = u"Rock & Roll <live> \"quoted\""
+
+        self.writer.captions = [caption]
+        content = self.writer.captions_to_text()
+        self.assertTrue(u"Rock &amp; Roll &lt;live&gt;" in content)
+
+        captions = Reader(StringIO(content)).read()
+        self.assertEqual(len(captions), 1)
+        self.assertEqual(captions[0].text, caption.text)
+        self.assertEqual(captions[0].start, caption.start)
+        self.assertEqual(captions[0].end, caption.end)
 
 
 if __name__ == '__main__':

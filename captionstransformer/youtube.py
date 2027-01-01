@@ -1,5 +1,5 @@
-from urlparse import urlparse
-from urllib import urlopen
+from urllib.parse import urlparse
+from urllib.request import urlopen
 
 from captionstransformer.registry import REGISTRY
 
