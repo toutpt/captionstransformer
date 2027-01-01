@@ -4,9 +4,13 @@ import getopt
 from captionstransformer.registry import REGISTRY
 
 
+def usage():
+    print("usage: captionstranformer -i <input> -f <input_format> -o <output> -g <output_format>")
+
+
 def read_options():
     try:
-        opts, args = getopt.getopt(sys.argv[1:], "i:f:o:g:") 
+        opts, args = getopt.getopt(sys.argv[1:], "i:f:o:g:")
     except getopt.GetoptError:
         usage()
         sys.exit(2)

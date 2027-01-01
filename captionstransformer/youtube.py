@@ -28,7 +28,6 @@ def get_captions(url, language):
     youtube = get_video_id(url)
 
     if youtube:
-        #download caption and save it to extra
         reader = get_reader(url, language)
         if reader:
             captions = reader.read()
@@ -41,7 +40,6 @@ def get_reader(url, language):
     youtube = get_video_id(url)
 
     if youtube:
-        #download caption and save it to extra
         url = YOUTUBE_TIMEDTEXT % {'lang': language,
                                    'vid': youtube}
         try:
