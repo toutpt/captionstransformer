@@ -8,7 +8,6 @@ class Reader(core.Reader):
     def text_to_captions(self):
         soup = BeautifulSoup(self.rawcontent, 'html.parser')
 
-        # Check if there's a <SAMI> tag:
         if not soup.sami:
             return self.captions
 
@@ -31,7 +30,6 @@ class Reader(core.Reader):
                 continue
             paragraph = sync.find('p')
             if paragraph is not None:
-                # keep line breaks, drop any other markup from the input
                 for br in paragraph.find_all('br'):
                     br.replace_with('\n')
                 this_line_text = paragraph.get_text().strip()

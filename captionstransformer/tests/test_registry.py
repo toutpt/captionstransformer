@@ -1,6 +1,6 @@
 import unittest
 from captionstransformer.registry import REGISTRY
-from captionstransformer import transcript, ttml, sbv, srt
+from captionstransformer import transcript, ttml, sbv, srt, sami
 
 
 class TestRegistry(unittest.TestCase):
@@ -10,6 +10,7 @@ class TestRegistry(unittest.TestCase):
         self.assertIn('TTML', REGISTRY)
         self.assertIn('SBV', REGISTRY)
         self.assertIn('SRT', REGISTRY)
+        self.assertIn('SAMI', REGISTRY)
 
     def test_transcript_entry(self):
         entry = REGISTRY['transcript']
@@ -42,6 +43,14 @@ class TestRegistry(unittest.TestCase):
         self.assertIs(entry['writer'], srt.Writer)
         self.assertEqual(entry['mimetype'], 'text/plain')
         self.assertEqual(entry['extension'], '.srt')
+
+    def test_sami_entry(self):
+        entry = REGISTRY['SAMI']
+        self.assertEqual(entry['id'], 'SAMI')
+        self.assertIs(entry['reader'], sami.Reader)
+        self.assertIs(entry['writer'], sami.Writer)
+        self.assertEqual(entry['mimetype'], 'text/plain')
+        self.assertEqual(entry['extension'], '.smi')
 
     def test_each_entry_has_required_keys(self):
         required_keys = {'id', 'reader', 'writer', 'mimetype', 'extension'}
